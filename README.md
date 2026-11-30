@@ -2,7 +2,7 @@
 
 Speak instead of typing. Put your cursor in a text field, hold a key, speak, and release: KeyStow turns your speech into text on your own computer and pastes it where the cursor is.
 
-- **Website and downloads:** <https://keystow.pages.dev/>. The ready-to-install app for Windows and Mac is free.
+- **Website:** <https://keystow.pages.dev/>. The ready-to-install app for Windows and Mac is free.
 - **Source:** the code in this repository is available under the [MIT license](LICENSE).
 - **Support:** hullashoo6@gmail.com
 - **What changed in each version:** [CHANGELOG.md](CHANGELOG.md)
@@ -89,8 +89,8 @@ The version number lives in one place, `keystow/__init__.py`. Release notes live
 
 1. Make the change on a branch and open a pull request. If it touches the app or its build, the pull request builds both installers and runs every release check without publishing anything; the installers are attached to that run as artifacts.
 2. To ship: set the new version in `keystow/__init__.py`, add a `## v<version>` section at the top of `CHANGELOG.md`, and merge.
-3. Run the **Build and release KeyStow installers** workflow from `main` with that version. It publishes a pre-release. The website's download buttons keep serving the previous release.
+3. Run the **Build and release KeyStow installers** workflow from `main` with that version. It publishes a pre-release.
 4. Install the pre-release on a real Windows PC and a real Mac and dictate into another app.
 5. Run the **Promote a tested pre-release** workflow with the same version. The website now serves it. If the test failed, fix it and ship the next version number instead; a published version is never replaced.
 
-Library versions for release builds are pinned in `installer/constraints.txt`. The website lives in `docs/` and its download buttons always point at the latest release. Working notes from earlier development are in `notes/`.
+Library versions for release builds are pinned in `installer/constraints.txt`. The website lives in `docs/`. Working notes from earlier development are in `notes/`.

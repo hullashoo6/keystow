@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Download KeyStow</title>
-<meta name="description" content="Download your KeyStow installers for Windows and Mac after purchase.">
+<meta name="description" content="Download the free KeyStow installers for Windows and Mac.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
@@ -16,10 +16,9 @@
 <div class="wrap">
 <header class="site-head"><a class="brand" href="../" aria-label="KeyStow home"><img src="../assets/logo.svg" alt="" width="34" height="34">KeyStow</a></header>
 <main class="dl">
-<p class="kicker" id="state-eyebrow">Your KeyStow downloads</p>
+<p class="kicker" id="state-eyebrow">KeyStow downloads</p>
 <h1 class="display dl-title" id="state-title">Download KeyStow</h1>
-<p class="lede" id="state-sub">Your purchase includes both installers. Download the one for your computer. The same links are also in your Dodo purchase email and customer portal.</p>
-<div class="warn" id="warn">No completed payment is linked to this visit. If you already bought KeyStow, your download links are in your Dodo purchase email and customer portal. If you have not bought it yet, see <a href="../">the KeyStow homepage</a>.</div>
+<p class="lede" id="state-sub">Free to download. Choose the installer for your computer.</p>
 <div id="downloads">
 <div class="dl-list">
 <div class="dl-row"><div><h2 class="dl-name">Windows</h2><p class="dl-meta">Installer (.exe), about 195 MB. 64-bit Windows 10 or 11. Version 1.0.8; the installer is unsigned, so Windows may ask you to confirm it.</p></div><a class="btn" href="https://github.com/hullashoo6/keystow/releases/latest/download/KeyStowSetup.exe">Download for Windows</a></div>
@@ -35,32 +34,5 @@
 <a class="back" href="../">Back to the KeyStow homepage</a>
 </main>
 </div>
-<script>
-/* The downloads show only on arrival from a completed Dodo payment. Dodo sends
-   the buyer here with ?payment_id=...&status=succeeded. This browser then
-   remembers the purchase, so the buyer can come back to this page later.
-   Opened any other way, the page shows the existing "payment not completed"
-   message, which points to the Dodo purchase email and customer portal. */
-try{
-var p=new URLSearchParams(location.search);
-var s=p.get('status');
-var paid=s==='succeeded'||(!s&&!!p.get('payment_id'));
-try{
-  if(paid)localStorage.setItem('keystow-purchased','1');
-  else if(!s&&localStorage.getItem('keystow-purchased')==='1')paid=true;
-}catch(e){}
-if(paid){
-  if(s==='succeeded'){
-    document.getElementById('state-eyebrow').textContent='Payment confirmed';
-    document.getElementById('state-title').textContent='Thank you. Your download is ready.';
-  }
-}else{
-  document.getElementById('downloads').style.display='none';
-  document.getElementById('warn').style.display='block';
-  document.getElementById('state-title').textContent='Get your KeyStow downloads';
-  document.getElementById('state-sub').textContent='This page links your downloads after a completed payment. Returning buyers can also use their Dodo purchase email or customer portal.';
-}
-}catch(e){}
-</script>
 </body>
 </html>

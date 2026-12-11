@@ -53,13 +53,16 @@
   </Applications>
 
   <Capabilities>
-    <!-- KeyStow records from the microphone. Full-trust apps are not blocked
-         from the device without it, but declaring it puts KeyStow in the
-         Windows privacy settings for the microphone and tells Store customers
-         what the app uses. It is a general-use capability: no approval. -->
-    <Capability Name="microphone" />
     <!-- Required for a packaged full-trust desktop app. Restricted capability:
-         Partner Center asks for a justification on submission. -->
+         Partner Center asks for a justification on submission, and all
+         restricted capabilities must come before any DeviceCapability. -->
     <rescap:Capability Name="runFullTrust" />
+    <!-- KeyStow records from the microphone. The microphone is a device
+         capability in the manifest (not a plain Capability, which only allows
+         the Windows 8.1 set). Full-trust apps are not blocked from the device
+         without it, but declaring it puts KeyStow in the Windows privacy
+         settings for the microphone and tells Store customers what the app
+         uses. No approval is needed for it. -->
+    <DeviceCapability Name="microphone" />
   </Capabilities>
 </Package>

@@ -27,3 +27,7 @@ release-evidence/
 
 bench/
 installer/keystow-256.png
+
+# MSIX build output
+installer/msix/out/
+installer/msix/stage/

@@ -119,14 +119,18 @@ def main():
                     if not visuals.get(attr):
                         problems.append("VisualElements has no %s" % attr)
 
-        caps = set()
+        # The element matters as much as the name: runFullTrust is only valid as a
+        # rescap:Capability, and the microphone is a DeviceCapability (a plain
+        # Capability element only accepts the Windows 8.1 set).
+        declared = {}
         caps_node = root.find("f:Capabilities", NS)
         if caps_node is not None:
             for child in caps_node:
-                caps.add(child.get("Name"))
-        for want in ("runFullTrust", "microphone"):
-            if want not in caps:
-                problems.append("capability %r is not declared (declared: %s)" % (want, sorted(caps)))
+                declared[child.get("Name")] = child.tag
+        if declared.get("runFullTrust") != "{%s}Capability" % NS["rescap"]:
+            problems.append("runFullTrust is not a rescap:Capability (found %r)" % declared.get("runFullTrust"))
+        if declared.get("microphone") != "{%s}DeviceCapability" % NS["f"]:
+            problems.append("microphone is not a DeviceCapability (found %r)" % declared.get("microphone"))
 
         # The package must not carry the FFmpeg libraries the folder build excludes.
         stray = [n for n in names if n.rsplit("/", 1)[-1].startswith(("avcodec-", "avformat-", "libx264", "libx265"))]

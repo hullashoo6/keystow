@@ -17,11 +17,46 @@
 <header class="site-head"><a class="brand" href="../" aria-label="KeyStow home"><img src="../assets/logo.svg" alt="" width="34" height="34">KeyStow</a></header>
 <main class="dl">
 <p class="kicker" id="state-eyebrow">KeyStow downloads</p>
-<h1 class="display dl-title" id="state-title">Free to use. One question in return.</h1>
-<p class="lede" id="state-sub">KeyStow is free. Before you download, tell me: are you happy you were born on this earth? One tap, and an optional line on your philosophy of life.</p>
+<h1 class="display dl-title" id="state-title">Free to use. One optional question.</h1>
+<p class="lede" id="state-sub">KeyStow is free, and you can download it right now. If you feel like it, tell me: are you happy you were born on this earth? One tap, and an optional line on your philosophy of life.</p>
 <div id="downloads">
-<div class="dl-list"><div class="dl-row"><div><h2 class="dl-name">Windows and Mac</h2><p class="dl-meta">64-bit Windows 10 or 11, or macOS 14 or later (Apple Silicon and Intel). The Windows installer is unsigned and the Mac app is not notarized by Apple, so your computer asks you to confirm KeyStow the first time you open it.</p></div><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfHERa_rat-3pC5EwW1LiPjSvjVYKhiLijGtakklyXSptliMA/viewform" target="_blank" rel="noopener">Answer to download</a></div>
-<p class="dl-meta">Answering is voluntary and needs no personal details. Your answer may be read or used by me.</p></div>
+<div class="dl-list">
+<div class="dl-row"><div><h2 class="dl-name">Windows</h2><p class="dl-meta">64-bit Windows 10 or 11. The installer is unsigned, so Windows asks you to confirm KeyStow the first time you open it.</p></div><a class="btn" href="https://github.com/hullashoo6/keystow/releases/latest/download/KeyStowSetup.exe" rel="noopener">Download for Windows</a></div>
+<div class="dl-row"><div><h2 class="dl-name">Mac</h2><p class="dl-meta">macOS 14 or later, on Apple Silicon and Intel. The app is not notarized by Apple, so macOS asks you to confirm KeyStow the first time you open it.</p></div><a class="btn" href="https://github.com/hullashoo6/keystow/releases/latest/download/KeyStowMac.dmg" rel="noopener">Download for Mac</a></div>
+</div>
+<div class="gq" data-gq>
+<h3 class="gq-head">One optional question</h3>
+<p class="gq-lede">Answering is voluntary and needs no personal details. Your answer may be read or used by me.</p>
+<form class="gq-form" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSfHERa_rat-3pC5EwW1LiPjSvjVYKhiLijGtakklyXSptliMA/formResponse" data-gq-form>
+<fieldset class="gq-set"><legend class="gq-q">Are you happy you were born on this earth?</legend>
+<label class="gq-opt"><input type="radio" name="entry.357828207" value="Yes"> Yes</label>
+<label class="gq-opt"><input type="radio" name="entry.357828207" value="Mostly"> Mostly</label>
+<label class="gq-opt"><input type="radio" name="entry.357828207" value="Not sure"> Not sure</label>
+<label class="gq-opt"><input type="radio" name="entry.357828207" value="No"> No</label></fieldset>
+<label class="gq-lab" for="gq-text-KeyStow">What is your philosophy of life? (optional)</label>
+<textarea id="gq-text-KeyStow" class="gq-text" name="entry.1437752565" rows="3" maxlength="2000"></textarea>
+<input type="hidden" name="fvv" value="1"><input type="hidden" name="pageHistory" value="0">
+<button class="btn btn-primary gq-btn" type="submit">Send my answer</button>
+<p class="gq-msg" role="status" aria-live="polite" data-gq-msg></p>
+</form>
+<p class="gq-thanks" data-gq-thanks hidden tabindex="-1"><strong>Thank you.</strong></p>
+</div>
+<style>
+.gq{max-width:560px;margin:36px 0 0;text-align:left}
+.gq-form[hidden],.gq-thanks[hidden]{display:none!important}
+.gq-head{margin:0 0 6px}
+.gq-lede{margin:0 0 16px}
+.gq-form{display:grid;gap:12px}
+.gq-set{border:0;margin:0;padding:0;display:grid;gap:8px}
+.gq-q{font-weight:600;padding:0;margin-bottom:4px}
+.gq-opt{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid rgba(128,128,128,.45);border-radius:10px;cursor:pointer;min-height:44px}
+.gq-opt input{width:18px;height:18px;margin:0}
+.gq-lab{font-weight:600}
+.gq-text{width:100%;box-sizing:border-box;font:inherit;color:inherit;background:transparent;border:1px solid rgba(128,128,128,.45);border-radius:10px;padding:10px 14px;resize:vertical}
+.gq-btn{cursor:pointer;border:0;justify-self:start}
+.gq-btn[disabled]{opacity:.6;cursor:wait}
+.gq-msg{margin:0;min-height:1.2em;font-size:15px}
+</style>
 <div class="notes">
 <div class="note"><h3 class="note-title">Updating?</h3><p class="note-body">On Windows, just run the new installer: it closes KeyStow for you. On a Mac, quit KeyStow first, then replace the app in Applications.</p></div>
 <div class="note"><h3 class="note-title">On Windows</h3><p class="note-body">The installer may show a "Windows protected your PC" prompt. If it does: choose More info, then Run anyway.</p></div>
@@ -32,5 +67,6 @@
 <a class="back" href="../">Back to the KeyStow homepage</a>
 </main>
 </div>
+<script>(function(){var w=document.querySelectorAll("[data-gq]");w.forEach(function(r){var f=r.querySelector("[data-gq-form]"),m=r.querySelector("[data-gq-msg]"),d=r.querySelector("[data-gq-thanks]"),b=r.querySelector(".gq-btn");f.addEventListener("submit",function(e){e.preventDefault();if(!f.reportValidity())return;b.disabled=true;m.textContent="Sending your answer…";var c=new AbortController(),t=setTimeout(function(){c.abort()},15000);fetch(f.action,{method:"POST",mode:"no-cors",body:new URLSearchParams(new FormData(f)),signal:c.signal}).then(function(){clearTimeout(t);f.hidden=true;d.hidden=false;d.focus()}).catch(function(){clearTimeout(t);b.disabled=false;m.textContent="Your answer could not be sent. Check your connection and try again."})})})})();</script>
 </body>
 </html>

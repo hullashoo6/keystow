@@ -143,6 +143,21 @@ jobs:
           path: installer/installer/KeyStowSetup.exe
           retention-days: 14
           if-no-files-found: error
+      # An MSIX of the same folder build, for the reserved Store product.
+      # Unsigned on purpose: the Store re-signs what is submitted to it, and a
+      # certificate a test machine would trust costs money. It is a workflow
+      # artifact only; the release assets are unchanged.
+      - name: Build MSIX package (x64, unsigned)
+        run: python installer/make_msix.py --version "$env:VERSION"
+      - name: Check the MSIX contents
+        run: python installer/verify_msix.py installer/msix/out
+      - name: Stage MSIX package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: windows-msix
+          path: installer/msix/out/*.msix
+          retention-days: 14
+          if-no-files-found: error
       - name: Keep the packaged-app check evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
